@@ -1,0 +1,218 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Header Styles */
+header {
+    background-color: #f5f0f0; 
+    padding: 15px 20px; /* Increased padding for better spacing */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between; /* Space between items */
+    align-items: center; /* Center items vertically */
+}
+
+h1 {
+    font-size: 24px; /* Larger font size for the title */
+    margin: 0; /* Remove default margin */
+}
+
+ul {
+    list-style-type: none; /* Remove bullet points */
+    margin: 0; /* Remove default margin */
+    padding: 0; /* Remove default padding */
+    display: flex; /* Display items in a row */
+}
+
+li {
+    margin-left: 30px; /* Increased space between links */
+}
+
+a {
+    color: #0c0c0c; /* Link text color */
+    text-decoration: none; /* Remove underline */
+    padding: 5px 10px; /* Add padding for the box effect */
+    border: 2px solid transparent; /* Initial border */
+    border-radius: 4px; /* Rounded corners */
+    transition: background-color 0.3s, border-color 0.3s; /* Smooth transition for hover effect */
+}
+
+a:hover {
+    background-color: #cf2317; /* Background color on hover */
+    border-color: #da1e1e; /* Change border color on hover */
+    color: #ffffff; /* Change text color on hover for contrast */
+}
+
+a:focus {
+    outline: 2px solid #d32f2f; /* Add a focus outline */
+    outline-offset: 2px; /* Space between outline and link */
+}
+
+.logo {
+    color: #d32f2f;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjUyOXwwfDF8c2VhcmNofDF8fGRpc3Fhc3RlcnxlbnwwfHx8fDE2ODI0MjY0MjA&ixlib=rb-1.2.1&q=80&w=1080') no-repeat center center/cover;
+    padding: 50px 0;
+}
+
+.hero-content h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    max-width: 600px;
+}
+
+.cta-button {
+    background: #d32f2f;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.0rem;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #b71c1c;
+}
+
+/* Section Styles */
+section {
+    padding: 20px 0;
+    margin: 20px 0;
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+/* Form Styles */
+.form-popup {
+    display: none;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-container input,
+.form-container textarea {
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-container button {
+    background: #d32f2f;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* Success Message Styles */
+.success-message {
+    margin-top: 10px;
+    color: rgb(186, 9, 9);
+}
+
+/* Footer Styles */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    background: #771200;
+    color: #fff;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Loading Styles */
+.loading {
+    display: none;
+    text-align: center;
+    font-size: 18px;
+}
+
+/* Emergency Contacts Styles */
+.contact-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+/* Volunteer and Donation Section Styles */
+.donation-section, .volunteer-section {
+    background: #e9ecef;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    nav ul li {
+        display: block;
+        margin: 10px 0;
+    }
+
+    .hero-content h2 {
+        font-size: 24px; /* Adjust font size for smaller screens */
+    }
+
+    .cta-button {
+        font-size: 0.9rem; /* Adjust button font size for smaller screens */
+    }
+
+    .form-container input,
+    .form-container textarea {
+        font-size: 14px; /* Adjust input font size for smaller screens */
+    }
+}

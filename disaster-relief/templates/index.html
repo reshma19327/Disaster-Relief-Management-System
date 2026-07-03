@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Relief Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        #mapContainer {
+            height: 400px;
+        }
+
+        .form-popup {
+            display: none;
+        }
+
+        .success-message {
+            color: rgb(128, 49, 0);
+        }
+
+        .loading {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">Disaster Relief</h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#map">Map</a></li>
+                    <li><a href="#news">News</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#donate">Donate</a></li>
+                    <li><a href="#volunteer">Volunteer</a></li>
+                    <li><button class="sign-in" onclick="toggleForm('signInForm')">Sign In</button></li>
+                    <li><button class="register" onclick="toggleForm('registerForm')">Register</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Welcome to the Disaster Management System</h2>
+                <p>Your support can make a difference in the lives of those affected by disasters.</p>
+                <p>Join us in transforming despair into hope—discover how you can make a difference today!</p>
+                <br><a href="#donate" class="cta-button">Get Started</a>
+            </div>
+        </section>
+
+        <section id="map">
+            <h2>Map</h2>
+            <div id="mapContainer"></div>
+            <br><button id="addDisasterButton" onclick="toggleForm('addDisasterForm')">Add Disaster Site</button>
+            <br><button id="notifyAdminButton" onclick="toggleForm('notifyAdminForm')">Notify Admin</button>
+        </section>
+
+        <section class="emergency-contacts">
+            <h2>Emergency Contacts</h2>
+            <div class="contact-card">
+                Police Emergency Hotline: <strong>119/118</strong><br>
+                Ambulance / Fire & Rescue: <strong>110</strong><br>
+                Accident Service-General Hospital Colombo: <strong>011-2691111</strong><br>
+                Police Emergency: <strong>011-2433333</strong>
+            </div>
+        </section>
+
+        <section id="donate" class="donation-section">
+            <h2>Make a Donation</h2>
+            <form id="donation-form" action="/donate" method="POST">
+                <label for="amount">Donation Amount:</label>
+                <input type="number" id="amount" name="amount" required>
+                <label for="donor_name">Your Name:</label>
+                <input type="text" id="donor_name" name="donor_name" required>
+                <label for="donor_email">Your Email:</label>
+                <input type="email" id="donor_email" name="donor_email" required>
+                <button type="submit">Donate</button>
+            </form>
+            <div id="donation-message" class="success-message"></div>
+        </section>
+
+        <section id="volunteer" class="volunteer-section">
+            <h2>Volunteer Opportunities</h2>
+            <p>Join our team of volunteers and help us make a difference.</p>
+            <form id="volunteer-form" action="/volunteer" method="POST">
+                <label for="volunteer_name">Your Name:</label>
+                <input type="text" id="volunteer_name" name="volunteer_name" required>
+                <label for="volunteer_email">Your Email:</label>
+                <input type="email" id="volunteer_email" name="volunteer_email" required>
+                <label for="volunteer_role">Role:</label>
+                <input type="text" id="volunteer_role" name="volunteer_role" required>
+                <button type="submit">Sign Up</button>
+            </form>
+        </section>
+
+        <section id="news" class="news-section">
+            <h2>Latest News</h2>
+            <div id="news-container"></div>
+            <div id="loading" class="loading">Loading news articles...</div>
+        </section>
+
+        <section id="contact" class="contact-us">
+            <h2>Contact Us</h2>
+            <form id="contactForm" action="/contact" method="POST">
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="email" name="email" placeholder="E-mail" required>
+                <textarea name="message" placeholder="Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+            <div id="contact-message" class="success-message"></div>
+            <div class="contact-info">
+                <p>Email: disasterportalus@gmail.com</p>
+                <p>Phone: 123456789</p>
+                <p>Address: 123 street disaster relief village</p>
+            </div>
+        </section>
+
+        <!-- Forms: Sign In, Register, Add Disaster Site, Notify Admin -->
+        <!-- These forms are similar to your earlier code -->
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Disaster Aid Portal Project Demo.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        // Initialize the map
+        var map = L.map('mapContainer').setView([51.505, -0.09], 13);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+        }).addTo(map);
+
+        // Function to toggle form visibility
+        function toggleForm(formId) {
+            var form = document.getElementById(formId);
+            form.style.display = form.style.display === "none" ? "block" : "none";
+        }
+
+        // Example of adding a marker to the map (for demonstration purposes)
+        function addMarker(lat, lng, title) {
+            var marker = L.marker([lat, lng]).addTo(map);
+            marker.bindPopup(title).openPopup();
+        }
+
+        // Example usage of adding a marker
+        addMarker(51.505, -0.09, "Example Disaster Site");
+    </script>
+</body>
+
+</html>
